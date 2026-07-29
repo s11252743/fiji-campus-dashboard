@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fiji Campus Bus & Weather Dashboard</title>
+
+<style>
+    /* General page styling */
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #0077b6, #48cae4);
+        margin: 0;
+        padding: 20px;
+        color: #333;
+    }
+
+    /* Main dashboard card */
+    .dashboard {
+        max-width: 600px;
+        margin: auto;
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+        text-align: center;
+        color: #0077b6;
+    }
+
+    .section {
+        margin-top: 20px;
+    }
+
+    label {
+        font-weight: bold;
+        display: block;
+        margin-bottom: 8px;
+    }
+
+    input {
+        width: 100%;
+        padding: 10px;
+        font-size: 16px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        box-sizing: border-box;
+    }
+
+    button {
+        margin-top: 12px;
+        width: 100%;
+        padding: 12px;
+        font-size: 16px;
+        background: #0077b6;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #005f8f;
+    }
+
+    .result,
+    .weather-box {
+        margin-top: 15px;
+        padding: 15px;
+        background: #f1f8ff;
+        border-radius: 6px;
+        border-left: 5px solid #0077b6;
+    }
+</style>
+</head>
+<body>
+
+<div class="dashboard">
+    <h1>🚌 Fiji Campus Bus & Weather Dashboard</h1>
+
+    <!-- Bus Fare Calculator Section -->
+    <div class="section">
+        <label for="budget">Enter Bus Fare Budget (FJD)</label>
+        <input type="number" id="budget" placeholder="e.g. 15" min="0" step="0.01">
+
+        <button onclick="calculateRides()">
+            Calculate Affordable Rides
+        </button>
+
+        <div id="rideResult" class="result">
+            Enter a budget and click the button.
+        </div>
+    </div>
+
+    <!-- Weather Information Section -->
+    <div class="section">
+        <h2>🌤 Today's Weather in Suva</h2>
+
+        <div class="weather-box">
+            <strong>Forecast:</strong> Partly Sunny<br>
+            <strong>High:</strong> 77°F<br>
+            <strong>Low:</strong> 68°F<br>
+            <strong>Rain Chance:</strong> 6%
+        </div>
+    </div>
+</div>
+
+<script>
+    // Cost of one bus ride in FJD
+    const BUS_FARE = 1.50;
+
+    // Calculates how many rides can be afforded
+    function calculateRides() {
+        const budgetInput = document.getElementById("budget").value;
+        const budget = parseFloat(budgetInput);
+
+        if (isNaN(budget) || budget < 0) {
+            document.getElementById("rideResult").innerHTML =
+                "Please enter a valid budget amount.";
+            return;
+        }
+
+        // Use floor so only whole rides are counted
+        const rides = Math.floor(budget / BUS_FARE);
+
+        document.getElementById("rideResult").innerHTML =
+            `With FJ$${budget.toFixed(2)}, you can afford <strong>${rides}</strong> bus ride(s) at FJ$${BUS_FARE.toFixed(2)} per ride.`;
+    }
+</script>
+
+</body>
+</html>
+function calculateRides() {
+    const budgetInput = document.getElementById("budget").value;
+    const budget = parseFloat(budgetInput);
+
+    // Show an error if the field is empty, not a number, or negative
+    if (budgetInput.trim() === "" || isNaN(budget) || budget < 0) {
+        document.getElementById("rideResult").innerHTML =
+            "Please enter a valid positive dollar amount.";
+        return;
+    }
+
+    const rides = Math.floor(budget / BUS_FARE);
+
+    document.getElementById("rideResult").innerHTML =
+        `With FJ$${budget.toFixed(2)}, you can afford <strong>${rides}</strong> bus ride(s) at FJ$${BUS_FARE.toFixed(2)} per ride.`;
+}
